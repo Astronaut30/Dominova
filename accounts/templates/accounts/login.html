@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Log in - Dominova{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-4 mt-5">
+    <div class="card p-4">
+      <h3 class="mb-3 text-center fw-bold">Dominova</h3>
+      <p class="text-center text-muted small mb-4">Work Operating System</p>
+      <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="mb-3">
+            <label class="form-label">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-dark w-100">Log in</button>
+      </form>
+      <p class="text-center small mt-3 mb-0">No account? <a href="{% url 'accounts:signup' %}">Sign up</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

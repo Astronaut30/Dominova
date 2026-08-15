@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Founder Dashboard - Dominova{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-4">Company Overview</h3>
+
+{% if alerts %}
+<div class="alert alert-warning">
+  <strong>Alerts:</strong>
+  <ul class="mb-0">
+    {% for alert in alerts %}<li>{{ alert }}</li>{% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card stat-card">
+      <div class="stat-number text-success">{{ employees_working }}</div>
+      <div class="stat-label">Working now</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card stat-card">
+      <div class="stat-number text-secondary">{{ no_work_count }}</div>
+      <div class="stat-label">Without work</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card stat-card">
+      <div class="stat-number text-danger">{{ blocked_employees.count }}</div>
+      <div class="stat-label">Blocked</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card stat-card">
+      <div class="stat-number">{{ active_projects.count }}</div>
+      <div class="stat-label">Active projects</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card stat-card">
+      <div class="stat-number text-success">{{ tasks_completed_today }}</div>
+      <div class="stat-label">Completed today</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card stat-card">
+      <div class="stat-number text-danger">{{ overdue_tasks.count }}</div>
+      <div class="stat-label">Overdue tasks</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h6 class="fw-bold">AI company summary</h6>
+      <p class="mb-0" style="white-space: pre-line;">{{ ai_summary }}</p>
+      <a href="{% url 'aiassistant:assistant' %}" class="small">Ask the AI Assistant more →</a>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h6 class="fw-bold">Active projects</h6>
+      {% for p in active_projects %}
+        <div class="d-flex justify-content-between border-bottom py-1">
+          <a href="{% url 'projects:detail' p.pk %}">{{ p.name }}</a>
+          <span class="badge bg-{% if p.health == 'on_track' %}success{% elif p.health == 'at_risk' %}warning{% else %}danger{% endif %}">
+            {{ p.get_health_display }}
+          </span>
+        </div>
+      {% empty %}<p class="text-muted small">No active projects.</p>{% endfor %}
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h6 class="fw-bold">Blocked employees</h6>
+      {% for u in blocked_employees %}
+        <a href="{% url 'team:detail' u.pk %}" class="d-block border-bottom py-1">{{ u.get_full_name|default:u.username }}</a>
+      {% empty %}<p class="text-muted small">No one is blocked.</p>{% endfor %}
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h6 class="fw-bold">Overdue tasks</h6>
+      {% for t in overdue_tasks|slice:":8" %}
+        <a href="{% url 'tasks:detail' t.pk %}" class="d-block border-bottom py-1">{{ t.title }} <span class="text-muted small">— {{ t.assignee }}</span></a>
+      {% empty %}<p class="text-muted small">Nothing overdue.</p>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

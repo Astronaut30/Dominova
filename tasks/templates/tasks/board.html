@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Task Board - Dominova{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="fw-bold mb-0">Task Board</h3>
+  <a href="{% url 'tasks:today' %}" class="btn btn-outline-secondary btn-sm">Today's Tasks view</a>
+</div>
+
+<div class="row g-2">
+  {% for code, label, col_tasks in columns %}
+  <div class="col">
+    <div class="kanban-col">
+      <h6 class="fw-bold small text-uppercase text-muted">{{ label }} ({{ col_tasks.count }})</h6>
+      {% for t in col_tasks %}
+        <div class="card p-2 mb-2 priority-{{ t.priority }}">
+          <a href="{% url 'tasks:detail' t.pk %}" class="small fw-semibold">{{ t.title }}</a>
+          <div class="text-muted small">{{ t.assignee|default:"Unassigned" }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Team - Dominova{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-3">Team</h3>
+
+<div class="card p-3">
+  <table class="table align-middle">
+    <thead><tr><th>Name</th><th>Role</th><th>Available</th><th>Open tasks</th><th>Blocked</th></tr></thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td><a href="{% url 'team:detail' u.pk %}">{{ u.get_full_name|default:u.username }}</a></td>
+        <td>{{ u.get_role_display }}</td>
+        <td>{% if u.is_available %}<span class="badge bg-success">Yes</span>{% else %}<span class="badge bg-secondary">No</span>{% endif %}</td>
+        <td>{% if u.open_task_count >= 5 %}<span class="badge bg-danger">{{ u.open_task_count }}</span>{% else %}{{ u.open_task_count }}{% endif %}</td>
+        <td>{% if u.blocked_task_count %}<span class="badge bg-warning text-dark">{{ u.blocked_task_count }}</span>{% else %}0{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

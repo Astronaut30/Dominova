@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}AI Assistant - Dominova{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-3">AI Assistant</h3>
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="card p-3 mb-3">
+      <form method="post" class="d-flex gap-2">
+        {% csrf_token %}
+        <input type="text" name="question" class="form-control" placeholder="Ask a question, e.g. 'Who is overloaded?'" autofocus>
+        <button class="btn btn-dark">Ask</button>
+      </form>
+    </div>
+
+    {% for q in history %}
+      <div class="card p-3 mb-2">
+        <div class="fw-semibold">{{ q.question }}</div>
+        <div class="text-muted small mb-1">{{ q.created_at|date:"M d, H:i" }}</div>
+        <div style="white-space: pre-line;">{{ q.answer }}</div>
+      </div>
+    {% empty %}
+      <p class="text-muted">Ask the assistant something — try one of the suggestions.</p>
+    {% endfor %}
+  </div>
+
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h6 class="fw-bold">Try asking</h6>
+      {% for s in suggested %}
+        <form method="post" class="mb-1">
+          {% csrf_token %}
+          <input type="hidden" name="question" value="{{ s }}">
+          <button class="btn btn-sm btn-outline-dark w-100 text-start">{{ s }}</button>
+        </form>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

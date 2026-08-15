@@ -1,0 +1,12 @@
+body { background-color: #f5f6f8; }
+.card { border: none; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border-radius: 10px; }
+.stat-card { text-align: center; padding: 1.25rem; }
+.stat-card .stat-number { font-size: 2rem; font-weight: 700; }
+.stat-card .stat-label { color: #6c757d; font-size: 0.85rem; text-transform: uppercase; letter-spacing: .03em; }
+.priority-urgent, .priority-critical { border-left: 4px solid #dc3545; }
+.priority-high { border-left: 4px solid #fd7e14; }
+.priority-medium { border-left: 4px solid #ffc107; }
+.priority-low { border-left: 4px solid #6c757d; }
+.task-row { padding: .75rem 1rem; margin-bottom: .5rem; background: #fff; border-radius: 8px; }
+.kanban-col { background: #eef0f3; border-radius: 10px; padding: .75rem; min-height: 200px; }
+.navbar-brand { letter-spacing: .02em; }

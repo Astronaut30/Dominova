@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Manager Dashboard - Dominova{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-4">Your Projects</h3>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-number">{{ projects.count }}</div><div class="stat-label">Projects</div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-number text-danger">{{ blocked.count }}</div><div class="stat-label">Blocked tasks</div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-number text-warning">{{ in_review.count }}</div><div class="stat-label">Awaiting review</div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-number text-success">{{ today_completed }}</div><div class="stat-label">Completed today</div></div></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-7">
+    <div class="card p-3 mb-3">
+      <h6 class="fw-bold">Projects</h6>
+      {% for p in projects %}
+        <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+          <div>
+            <a href="{% url 'projects:detail' p.pk %}">{{ p.name }}</a>
+            <div class="progress" style="height:6px; width:150px;">
+              <div class="progress-bar" style="width:{{ p.progress }}%"></div>
+            </div>
+          </div>
+          <span class="badge bg-{% if p.health == 'on_track' %}success{% elif p.health == 'at_risk' %}warning{% else %}danger{% endif %}">{{ p.get_health_display }}</span>
+        </div>
+      {% empty %}<p class="text-muted small">No projects yet. <a href="{% url 'projects:create' %}">Create one</a>.</p>{% endfor %}
+    </div>
+
+    <div class="card p-3">
+      <h6 class="fw-bold">Blocked tasks needing attention</h6>
+      {% for t in blocked %}
+        <a href="{% url 'tasks:detail' t.pk %}" class="d-block border-bottom py-1">{{ t.title }} — {{ t.assignee }} <span class="text-muted small">{{ t.blocked_reason }}</span></a>
+      {% empty %}<p class="text-muted small">No blockers right now.</p>{% endfor %}
+    </div>
+  </div>
+
+  <div class="col-md-5">
+    <div class="card p-3">
+      <h6 class="fw-bold">Team workload</h6>
+      {% for m in team_members %}
+        <div class="d-flex justify-content-between border-bottom py-1">
+          <a href="{% url 'team:detail' m.pk %}">{{ m.get_full_name|default:m.username }}</a>
+          <span class="badge bg-secondary">{{ m.open_count }} open</span>
+        </div>
+      {% empty %}<p class="text-muted small">No team members yet.</p>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

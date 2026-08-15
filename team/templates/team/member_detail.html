@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ member }} - Dominova{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-1">{{ member.get_full_name|default:member.username }}</h3>
+<p class="text-muted">{{ member.get_role_display }} • {{ member.job_title }}</p>
+
+<div class="row g-3">
+  <div class="col-md-7">
+    <div class="card p-3">
+      <h6 class="fw-bold">Tasks</h6>
+      {% for t in tasks %}
+        <div class="task-row priority-{{ t.priority }} d-flex justify-content-between">
+          <a href="{% url 'tasks:detail' t.pk %}">{{ t.title }}</a>
+          <span class="badge bg-secondary">{{ t.get_status_display }}</span>
+        </div>
+      {% empty %}<p class="text-muted small">No tasks assigned.</p>{% endfor %}
+    </div>
+  </div>
+  <div class="col-md-5">
+    <div class="card p-3">
+      <h6 class="fw-bold">Projects</h6>
+      {% for p in projects %}
+        <a href="{% url 'projects:detail' p.pk %}" class="d-block border-bottom py-1">{{ p.name }}</a>
+      {% empty %}<p class="text-muted small">Not on any project.</p>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

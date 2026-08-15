@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Dominova{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-4">Welcome back, {{ user.first_name|default:user.username }}</h3>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-number">{{ my_task_count }}</div><div class="stat-label">Open tasks</div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-number text-success">{{ completed_today }}</div><div class="stat-label">Completed today</div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-number text-danger">{{ overdue.count }}</div><div class="stat-label">Overdue</div></div></div>
+  <div class="col-6 col-md-3"><div class="card stat-card"><div class="stat-number text-warning">{{ blocked_count }}</div><div class="stat-label">Blocked</div></div></div>
+</div>
+
+<div class="card p-3">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h6 class="fw-bold mb-0">Today's tasks</h6>
+    <a href="{% url 'tasks:today' %}" class="small">Go to Today's Tasks →</a>
+  </div>
+  {% for t in my_tasks %}
+    <div class="task-row priority-{{ t.priority }} d-flex justify-content-between align-items-center">
+      <div>
+        <a href="{% url 'tasks:detail' t.pk %}">{{ t.title }}</a>
+        <div class="text-muted small">{{ t.project.name|default:"No project" }} — due {{ t.due_date|default:"no date" }}</div>
+      </div>
+      <span class="badge bg-secondary">{{ t.get_status_display }}</span>
+    </div>
+  {% empty %}
+    <p class="text-muted">No open tasks — nice work, or check in with your manager.</p>
+  {% endfor %}
+</div>
+{% endblock %}
