@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Dominova Work Operating System
 
 A Django implementation of the Dominova PRD: a simple internal work OS where
@@ -109,3 +110,6 @@ If you'd rather start from scratch, skip `seed_demo` and instead run
   always be accurate and not manually maintained.
 - **Excel over CSV**: PRD explicitly asks for Excel export, so
   `openpyxl` is used to produce real `.xlsx` files, not CSV.
+=======
+# Dominova-project
+>>>>>>> 18c99167ba32cda4a72b07b17b4060cafb0aec44
